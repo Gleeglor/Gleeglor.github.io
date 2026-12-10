@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A belt-driven storage network mod for Barotrauma, written in Lua, with a simulator that replays the real mod code.">
+    <title>MESS - Nick Voorham</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="./css/style.css?vs=10" rel="stylesheet">
+    <script src="jquery.js"></script>
+    <script src="componentloader.js"></script>
+    <script>$(function () {load("navbar-project");})</script>
+    <style>
+        .live-demo iframe { display: block; width: 100%; height: min(80vh, 820px); min-height: 520px; border: 1px solid #344648; border-radius: 8px; background: #0b1020; }
+        .live-demo select { background: #344648; color: #fff; border: 1px solid #6b7b80; border-radius: 6px; padding: 6px 10px; }
+        .flow-box { background: #344648; border-radius: 8px; padding: 14px 16px; height: 100%; }
+        .flow-box b { display: block; }
+        .prose { max-width: 46rem; margin-left: auto; margin-right: auto; }
+    </style>
+</head>
+<body class="project-page text-light">
+    <div class="container py-5">
+        <header class="project-hero text-center">
+            <h1 class="project-title">MESS</h1>
+            <div class="project-meta">
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">2026</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Lua</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Barotrauma mod</span>
+            </div>
+            <p class="fs-5 mx-auto" style="max-width: 42rem;">A storage network for Barotrauma where items ride conveyor belts on mechanical arms, and the simulator I built to keep it from locking up.</p>
+        </header>
+        <section class="prose">
+            <p class="fs-5">MESS stands for Mechanical Electronic Storage System. It is a mod for Barotrauma, a submarine game, written in Lua. You place a controller, hang storage units and terminals off it with conveyor belts, and from then on you can ask a terminal for twelve steel bars and watch mechanical arms carry them over. I started it in December 2026, so it is only a few days old and the sprites are still placeholders.</p>
+            <p class="fs-5">The interesting part turned out to be traffic. Belts have limited room, some of them only carry one way at a time, and it is easy to build a network that works fine until three trains meet at a junction and nobody can move. I didn't want to find those cases by playing the game for hours, so the mod also runs outside it.</p>
+        </section>
+        <section class="live-demo">
+            <p class="mb-2">
+                <label for="scenario" class="me-2">Scenario</label>
+                <select id="scenario">
+                    <option value="star">Star of single tracks</option>
+                    <option value="siding">Single track with a passing loop</option>
+                    <option value="merge">Two feeders, one trunk</option>
+                    <option value="circuit">One-way circuits</option>
+                    <option value="stress">Large network under load</option>
+                </select>
+            </p>
+            <iframe id="sim" src="./mess/sim_star.html" title="MESS belt simulator, recorded run" loading="lazy"></iframe>
+            <p class="figure-caption mt-2 prose">These are recorded runs of the real mod code. The same Lua files the game loads were run against a stand-in for the game, and the page plays back where everything was on every tick. Press Play or drag the slider. The left side is the network. The right side is a time-space diagram of one route, the kind of chart railways use for timetables.</p>
+        </section>
+        <section class="prose">
+            <h2>One folder that touches the game</h2>
+            <p class="fs-5">There is no reliable documentation for the modding API, so most of what I know about it comes from decompiling the game. Every call into the game sits behind one adapter, and the rest of the mod only ever sees ids, strings, numbers and tables. The idea is that a game update should only mean changes in that one folder.</p>
+            <p class="fs-5">The adapter has a twin for tests that keeps the items, containers and belts in memory. That is why the 106 tests and the simulator on this page run with plain Lua on the command line, with no game involved.</p>
+        </section>
+        <section class="prose">
+            <h2>Features you can switch off</h2>
+            <p class="fs-5">The mod is built as data and systems. Components are plain data, and the behaviour lives in about forty small systems that each do one job, like finding the belts, reserving space, or moving whatever is on a belt. One file lists which systems run and in what order, and taking a line out turns that feature off without touching the others. Most systems say at the top what happens when they are missing. Without the traffic system, for example, belts simply have no limits.</p>
+        </section>
+        <section class="prose">
+            <h2>Nothing moves without a place to go</h2>
+            <p class="fs-5">An item only starts moving once a space for it has been reserved where it is going. If the terminal's container is full, the request fails straight away and the player is told why, so there is never an item circling the belts with nowhere to land.</p>
+            <p class="fs-5">Arms follow the same idea. The arm item never leaves its dock, and an arm out on the belts is only a record that the dock is one short. When a belt gets cut or the scripts reload, the arms are simply home again and none can be lost.</p>
+        </section>
+        <section class="prose">
+            <h2>Why it does not lock up</h2>
+            <p class="fs-5">A cheap belt between two two-way pins is a single track, and it carries one direction at a time. Nothing is allowed to wait inside a junction, so a train that can't go on waits at the end of its own belt, which blocks that belt for the other direction. A lock-up is a ring of trains that are each waiting for a belt the next one holds. The rule I ended up with looks for that ring at the only moment it can form, when something wants to go onto a single track, and refuses the move that would close it. The star layout in the demo is one that locked up under an earlier, looser rule.</p>
+            <p class="fs-5">There is still a last resort for layouts nobody tried. If a network with work to do stands still for long enough, every arm is taken home and the loads set out again. None of the twelve simulator scenarios trigger it.</p>
+        </section>
+        <section class="prose">
+            <h2>Surviving a reload</h2>
+            <p class="fs-5">Everything the mod knows lives in Lua memory, and that is wiped on a save and load or when the scripts reload. An item that was halfway along a belt would wake up in a hidden buffer with no idea where it was going. So whatever is under way gets written onto the game's own items as tags, and after a wipe a recovery system reads them back and sends each item on its way again. If an item still can't be placed after a while, it is put on the floor next to the controller, because nothing should stay stuck somewhere the player can't reach.</p>
+        </section>
+        <section class="prose">
+            <h2>Drawing</h2>
+            <p class="fs-5">The controller is a spinning cube with a holographic ring around it, drawn by a GLSL shader. That goes through Barolyene, a small C# library mod of mine that draws for other mods. MESS works without it and falls back to drawing in Lua when the library is missing or the shader can't be loaded, which is currently the case on Windows.</p>
+        </section>
+        <section class="prose">
+            <h2>What the numbers mean</h2>
+            <p class="fs-5">The timings in the viewer are from plain Lua on my machine. The game runs the same code in MoonSharp, which is many times slower. So the numbers are good for seeing which system costs the most and whether a change made things better, and they don't say how many milliseconds a tick takes in the game.</p>
+        </section>
+        <script>
+            document.getElementById('scenario').addEventListener('change', function () {
+                document.getElementById('sim').src = './mess/sim_' + this.value + '.html';
+            });
+        </script>
+
+        <p class="back-link">
+            <a href="index.html#projects" class="btn bg-read rounded-5">Back to projects</a>
+        </p>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+</body>
+</html>

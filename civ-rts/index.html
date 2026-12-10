@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CivRTS Mind Map</title>
+    <script type="module" crossorigin src="./assets/main-CzYs37vH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BY8fitth.css">
+  </head>
+  <body>
+    <div id="ui">
+      <div class="bar">
+        <strong>CivRTS</strong>
+        <span class="tabs">
+          <button type="button" id="tabWorld" class="tab active">World</button>
+          <button type="button" id="tabMe" class="tab">STORAGE</button>
+          <button type="button" id="tabCraft" class="tab">CRAFTING</button>
+          <button type="button" id="tabTradex" class="tab">TRADEX</button>
+          <button type="button" id="tabShop" class="tab">SHOP</button>
+        </span>
+        <span id="gameChip" class="game-chip bad" title="Minecraft mind-map connection">game: …</span>
+        <span id="bridgeChip" class="bridge-chip" hidden></span>
+        <span id="modeBadge" class="mode-badge" hidden></span>
+        <span id="scanChip" class="scan-chip" hidden></span>
+        <label class="seg">
+          View
+          <select id="viewMode">
+            <option value="full">Full chunks (16³)</option>
+            <option value="slice">Slice</option>
+          </select>
+        </label>
+        <span id="sliceControls" class="cluster">
+          <label>H <input type="number" id="sliceH" value="3" min="1" max="32" /></label>
+          <button type="button" id="sliceUp">Y+</button>
+          <button type="button" id="sliceDown">Y−</button>
+        </span>
+        <label class="cluster" title="Draw 100%-certainty air (CTI / walked) as transparent blue ghosts"><input type="checkbox" id="showAir" /> Show air</label>
+        <label class="cluster" title="16³ Minecraft section wireframes"><input type="checkbox" id="showChunkOutlines" /> Chunk outlines</label>
+        <label class="cluster" title="Area volume wireframes in the world view"><input type="checkbox" id="showAreaOutlines" /> Area outlines</label>
+        <button type="button" id="recenter">Recenter on player</button>
+        <button type="button" id="followPlayer">Follow: off</button>
+        <button type="button" id="fitMap">Fit whole map</button>
+        <button type="button" id="reloadMap">Reload map</button>
+        <label class="range">
+          Chunks
+          <input type="range" id="chunkR" min="1" max="64" value="5" />
+          <span id="chunkRVal" class="chunk-rval" title="Click to enter custom radius">5</span>
+        </label>
+        <label class="cluster" id="dwarfModeWrap" hidden>
+          <input type="checkbox" id="dwarfMode" /> Dwarf mode
+        </label>
+        <button type="button" id="runDesignations" hidden>Run designations</button>
+      </div>
+      <div class="bar toolbox" id="worldToolbar">
+        <label>
+          Mode
+          <select id="mode">
+            <option value="select">Select</option>
+            <option value="draw">Draw</option>
+            <option value="area">Area</option>
+          </select>
+        </label>
+        <label id="drawTools">
+          Shape
+          <select id="tool">
+            <option value="wall">Wall</option>
+            <option value="floor">Floor</option>
+            <option value="slab_stairs">Slab stairs</option>
+            <option value="cube">Cube</option>
+            <option value="cylinder">Cylinder</option>
+            <option value="line">Line</option>
+            <option value="erase">Erase</option>
+          </select>
+        </label>
+        <span id="drawOpts" class="cluster">
+          <label>Height <input type="number" id="toolH" value="3" min="1" max="64" /></label>
+          <label>Thick <input type="number" id="toolT" value="1" min="1" max="16" /></label>
+        </span>
+        <span id="selectOpts" class="cluster" hidden>
+          <details class="toolbar-dd" id="blockPropsDd">
+            <summary>Block properties ▾</summary>
+            <div class="toolbar-dd-panel">
+              <button type="button" id="propWalkable">Walkable</button>
+              <button type="button" id="propBodyAir" title="Two air cells above walkable floors if nothing solid is above">Body air</button>
+              <button type="button" id="propImpassable">Impassable</button>
+              <button type="button" id="propErase">Erase</button>
+              <button type="button" id="propBarrel" title="Mark selection as barrel storage">Barrel</button>
+              <button type="button" id="propCrafting" title="Mark selection as crafting table">Crafting table</button>
+              <div class="color-swatches" id="colorSwatches"></div>
+              <div class="special-kinds" id="specialKinds"></div>
+            </div>
+          </details>
+          <details class="toolbar-dd">
+            <summary>Area ▾</summary>
+            <div class="toolbar-dd-panel">
+              <button type="button" id="createArea">Create</button>
+              <button type="button" id="addToArea">Add to selected</button>
+              <button type="button" id="updateAreaVolume" title="Replace the selected area's volume with the current selection">Update volume</button>
+            </div>
+          </details>
+          <button type="button" id="selectChestsInSel">Select chests</button>
+          <button type="button" id="gizmoMove">Move (G)</button>
+          <button type="button" id="gizmoScale">Scale faces (S)</button>
+          <button type="button" id="removeElevator" title="Remove the selected elevator column">Remove elevator</button>
+          <button type="button" id="clearSel">Clear</button>
+          <span id="pasteOpts" class="cluster" hidden>
+            <button type="button" id="pastePlace" title="Commit the paste ghost into the world">Place</button>
+            <button type="button" id="pasteCancel" title="Leave paste mode (Esc)">Cancel paste</button>
+          </span>
+          <details class="toolbar-dd">
+            <summary>Blueprints ▾</summary>
+            <div class="toolbar-dd-panel">
+              <button type="button" id="blueprintSave" title="Save the current clipboard as a named blueprint">Save blueprint</button>
+              <button type="button" id="blueprintImport" title="Import a blueprint JSON file">Import blueprint</button>
+              <input type="file" id="blueprintFile" accept="application/json,.json" hidden />
+              <div id="blueprintList" class="blueprint-list muted">No blueprints</div>
+            </div>
+          </details>
+          <span id="selInfo" class="muted">no selection</span>
+        </span>
+        <span id="areaOpts" class="cluster" hidden>
+          <button type="button" id="areaGo">Go to area</button>
+          <button type="button" id="areaSaveToolbar">Save</button>
+        </span>
+      </div>
+      <div class="bar controls" id="worldControls">
+        <details class="toolbar-dd">
+          <summary>Actions ▾</summary>
+          <div class="toolbar-dd-panel">
+            <button type="button" id="ctiToggle" title="Shows Citadel /cti status. Type /cti in Minecraft — CivRTS does not intercept it.">Citadel CTI: off</button>
+            <button type="button" id="scanArea" title="Scan area: walk the walkable blocks, expand the floor frontier (walk / probe top faces), then CTI-probe remaining unknowns inside the selection. Auto /cti.">Scan area</button>
+            <button type="button" id="cmdStop">Stop</button>
+            <button type="button" id="cmdAiOn">AI on</button>
+            <button type="button" id="cmdAiOff">AI off</button>
+            <button type="button" id="cmdClose">Close GUI</button>
+            <label class="cluster">Hotbar
+              <select id="hotbarSlot">
+                <option value="0">1</option>
+                <option value="1">2</option>
+                <option value="2">3</option>
+                <option value="3">4</option>
+                <option value="4">5</option>
+                <option value="5">6</option>
+                <option value="6">7</option>
+                <option value="7">8</option>
+                <option value="8">9</option>
+              </select>
+            </label>
+            <button type="button" id="toggleProfiler">Profiler</button>
+          </div>
+        </details>
+        <button type="button" id="toggleAreas">Areas</button>
+      </div>
+      <div class="hint" id="worldHint">
+        Select: LMB drag · Shift+two-click · Ctrl+add box · W×L×H · elevator click · G/S · Ctrl+C/V · Esc · Ctrl+Z/Y
+      </div>
+      <div id="hud">cam — · player —</div>
+    </div>
+
+    <div id="leftDock">
+    <aside id="chestPanel" hidden>
+      <header>
+        <strong id="chestPanelTitle">Chest</strong>
+        <button type="button" id="chestClose">×</button>
+      </header>
+      <div class="chest-editor">
+        <div id="chestPos" class="muted">—</div>
+        <label>Label <input id="chestLabel" /></label>
+        <label>Category
+          <select id="chestCategory"></select>
+        </label>
+        <label>Group
+          <input id="chestGroup" list="chestGroupList" placeholder="e.g. north vault" autocomplete="off" />
+          <datalist id="chestGroupList"></datalist>
+        </label>
+        <label title="One rule per line. A chest with rules only holds items that match one; anything else is moved out on Clean &amp; sort.">Rules
+          <textarea id="chestRules" rows="3" spellcheck="false" placeholder="*_pickaxe efficiency>=3 unbreaking"></textarea>
+        </label>
+        <div class="muted chest-rules-help">items: <code>diamond_pickaxe</code>, <code>*_pickaxe</code>, <code>#tools</code>, <code>*</code> · then all of: <code>efficiency>=3</code> (&gt; = &lt;= &lt;), <code>unbreaking</code> (any level), <code>!silk_touch</code>, <code>durability>=50%</code>, <code>name~loot</code></div>
+        <label title="Category chests count as 0. Higher goes first: 1 beats the category chest, -1 only takes overflow.">Priority
+          <input id="chestPriority" type="number" step="1" value="0" />
+        </label>
+        <label class="chest-flag" title="Not part of storage: not counted in the Storage interface, never fetched from, never sorted into or out of.">
+          <input id="chestIgnore" type="checkbox" /> Ignore chest items
+        </label>
+        <label class="chest-flag" title="Clean &amp; sort, area transfers and deposits never put items in or take them out. Items still count and can be fetched.">
+          <input id="chestNoSort" type="checkbox" /> Prevent auto sorting
+        </label>
+        <label>Select group
+          <select id="chestSelectGroup">
+            <option value="">(pick to select all in group)</option>
+          </select>
+        </label>
+        <div id="chestMeta" class="chest-meta muted"></div>
+        <div class="area-actions">
+          <button type="button" id="chestSave">Save</button>
+          <button type="button" id="chestGoOpen">Go &amp; open</button>
+          <button type="button" id="chestLocate">Locate</button>
+          <button type="button" id="chestOpenMe">View in Storage</button>
+          <button type="button" id="chestReset" class="danger">Reset items</button>
+          <button type="button" id="chestDelete" class="danger" title="Remove from storage network (DB) — does not break the block in-game">Remove from network</button>
+        </div>
+        <p class="muted" style="font-size:11px;margin:4px 0 0">
+          <b>dump</b> = unsorted intake. Shift/Ctrl+click multi-select · box + <b>Select chests</b>.
+          Group chests so you can re-select them and change category/label together.
+        </p>
+      </div>
+    </aside>
+
+    <aside id="taskQueue" hidden>
+      <div class="tq-title">Actions</div>
+      <div id="taskQueueList" class="tq-list"><div class="tq-empty muted">No queued actions</div></div>
+      <div class="tq-title" style="margin-top:8px">AI log</div>
+      <div id="taskLogList" class="tq-log muted"></div>
+    </aside>
+    </div>
+
+    <aside id="areasPanel" hidden>
+      <header>
+        <strong>Areas</strong>
+        <button type="button" id="areasClose">×</button>
+      </header>
+      <div id="areaTree"></div>
+      <div id="areaEditor" class="area-editor" hidden>
+        <label>Label <input id="areaLabel" /></label>
+        <label>Kind <input id="areaKind" placeholder="district" /></label>
+        <label>Group <input id="areaGroup" /></label>
+        <label>Subarea of
+          <select id="areaParent"><option value="">(none)</option></select>
+        </label>
+        <label>Info <textarea id="areaInfo" rows="2"></textarea></label>
+        <label>Rules (one per line) <textarea id="areaRules" rows="3" placeholder="mineable&#10;owner: Alice"></textarea></label>
+        <div class="area-actions">
+          <button type="button" id="areaSave">Save</button>
+          <button type="button" id="areaGoPanel">Go to area</button>
+          <button type="button" id="areaWalk">Walk to</button>
+          <button type="button" id="areaDelete">Delete</button>
+        </div>
+        <div class="area-subareas">
+          <div class="area-ent-title">Subareas</div>
+          <div id="areaSubareas" class="muted">No subareas</div>
+        </div>
+        <div class="area-entrances">
+          <div class="area-ent-title">Entrances</div>
+          <div id="areaEntrances" class="muted">—</div>
+          <div class="area-actions">
+            <button type="button" id="areaAddEntrance">Add entrance</button>
+            <button type="button" id="areaClearEntrances">Clear</button>
+          </div>
+        </div>
+        <div class="area-transfer">
+          <div class="area-ent-title">Sort &amp; move</div>
+          <div class="area-actions">
+            <button type="button" id="areaCleanDumps">Clean &amp; sort storage</button>
+            <button type="button" id="areaUpdateStock" title="Bot opens every chest and barrel in this area once to refresh the storage interface">Update stock</button>
+          </div>
+          <p class="muted" style="font-size:11px;margin:4px 0 8px">
+            Pulls items from <b>dump</b> chests in this area into matching category chests here (skips if no category / no space).
+          </p>
+          <select id="areaTransferDest"><option value="">(destination area)</option></select>
+          <div class="area-actions">
+            <button type="button" id="areaMoveAll">Move all → dest</button>
+          </div>
+          <p class="muted" style="font-size:11px;margin:4px 0 0">
+            Fetches every stack from this area and deposits into the dest area by category (dump fallback).
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <div id="mePanel" hidden></div>
+    <div id="craftPanel" hidden>
+      <header class="craft-header">
+        <strong>Crafting</strong>
+        <span class="muted">from inventory + network</span>
+      </header>
+      <div id="craftList" class="craft-list"></div>
+    </div>
+
+    <div id="tradexPanel" hidden>
+      <header class="craft-header tradex-header">
+        <strong>TradeX selling</strong>
+        <span class="muted" id="tradexScope">—</span>
+        <label>Paid in
+          <select id="tradexCurrency">
+            <option value="diamond">Diamonds</option>
+            <option value="emerald">Emeralds</option>
+          </select>
+        </label>
+        <label>Max age
+          <select id="tradexMaxAge">
+            <option value="">any</option>
+            <option value="3">3 days</option>
+            <option value="7">7 days</option>
+            <option value="30">30 days</option>
+          </select>
+        </label>
+        <button type="button" id="tradexReload">Reload data</button>
+      </header>
+      <div id="tradexStatus" class="tradex-status muted"></div>
+      <div id="tradexList" class="craft-list"></div>
+    </div>
+
+    <div id="shopPanel" hidden>
+      <header class="craft-header tradex-header">
+        <strong>Shop prices</strong>
+        <span class="muted" id="shopScope">—</span>
+        <label>Paid in
+          <select id="shopCurrency">
+            <option value="diamond">Diamonds</option>
+            <option value="emerald">Emeralds</option>
+          </select>
+        </label>
+        <label>Price at
+          <select id="shopBasis">
+            <option value="median">Median</option>
+            <option value="mean">Average</option>
+          </select>
+        </label>
+        <label title="Positive: sell a bit cheaper and buy a bit dearer than the market">Undercut
+          <input id="shopUndercut" type="number" step="1" value="0" /> %
+        </label>
+        <label>Max age
+          <select id="shopMaxAge">
+            <option value="">any</option>
+            <option value="3">3 days</option>
+            <option value="7">7 days</option>
+            <option value="30" selected>30 days</option>
+          </select>
+        </label>
+        <label><input id="shopInStock" type="checkbox" /> in-stock shops only</label>
+        <label><input id="shopAll" type="checkbox" /> all market items</label>
+        <input id="shopSearch" type="search" placeholder="Filter items…" />
+        <button type="button" id="shopReload">Reload data</button>
+      </header>
+      <div id="shopStatus" class="tradex-status muted"></div>
+      <div id="shopList" class="craft-list"></div>
+    </div>
+
+    <div id="profilerPanel" hidden>
+      <div class="prof-title">Profiler</div>
+      <pre id="profilerBody" class="prof-body">—</pre>
+    </div>
+
+    <div id="savedToast" class="saved-toast" hidden>Saved</div>
+    <div id="resumePopup" class="resume-popup" hidden>
+      <span>AI stopped — Continue?</span>
+      <button type="button" id="resumeContinue">Continue</button>
+      <button type="button" id="resumeDiscard">Discard</button>
+      <span id="resumeTimer" class="muted">10s</span>
+    </div>
+
+    <div id="cmdBar" hidden>
+      <span>/</span>
+      <input id="cmdInput" type="text" autocomplete="off" spellcheck="false" placeholder="cti · doublechest · wall 3 · floor · singlechest" />
+    </div>
+
+    <div id="ctxMenu" hidden>
+      <div class="ctx-title" id="ctxTitle">Block</div>
+      <button type="button" data-task="walk">Walk here</button>
+      <button type="button" data-task="walkArea" id="ctxWalkArea" hidden>Walk to area</button>
+      <button type="button" data-task="scanArea" id="ctxScanArea" hidden>Scan area</button>
+      <button type="button" data-task="mineArea" id="ctxMineArea" hidden>Mine area</button>
+      <button type="button" data-task="buildFloor" id="ctxBuildFloor" hidden>Build floor</button>
+      <button type="button" data-task="mine">Mine block</button>
+      <button type="button" data-task="place">Place against face</button>
+      <button type="button" data-task="use">Use / open</button>
+      <button type="button" data-task="look">Look at</button>
+      <hr />
+      <button type="button" data-task="blockProps">Block properties…</button>
+      <div class="ctx-submenu-wrap">
+        <button type="button" class="ctx-submenu-trigger">Set special type →</button>
+        <div class="ctx-submenu" id="ctxSpecialSub"></div>
+      </div>
+      <hr />
+      <button type="button" data-task="jump">Jump</button>
+      <button type="button" data-task="sprintjump">Sprint jump</button>
+      <button type="button" data-task="sprint">Sprint forward</button>
+      <button type="button" data-task="sneak">Toggle sneak</button>
+      <button type="button" data-task="unsneak">Stand (unsneak)</button>
+    </div>
+    <div id="actionLog">
+      <div class="action-log-head">Actions</div>
+      <div id="actionLogBody"></div>
+    </div>
+
+    <canvas id="c"></canvas>
+  </body>
+</html>

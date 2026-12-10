@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A Minecraft bot that is not allowed to read the world, the web editor for its map, and a live demo that runs in your browser.">
+    <title>CivRTS - Nick Voorham</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="./css/style.css?vs=10" rel="stylesheet">
+    <script src="jquery.js"></script>
+    <script src="componentloader.js"></script>
+    <script>$(function () {load("navbar-project");})</script>
+    <style>
+        .live-demo iframe { display: block; width: 100%; height: min(80vh, 820px); min-height: 520px; border: 1px solid #344648; border-radius: 8px; background: #0b1020; }
+        .live-demo select { background: #344648; color: #fff; border: 1px solid #6b7b80; border-radius: 6px; padding: 6px 10px; }
+        .flow-box { background: #344648; border-radius: 8px; padding: 14px 16px; height: 100%; }
+        .flow-box b { display: block; }
+        .prose { max-width: 46rem; margin-left: auto; margin-right: auto; }
+    </style>
+</head>
+<body class="project-page text-light">
+    <div class="container py-5">
+        <header class="project-hero text-center">
+            <h1 class="project-title">CivRTS</h1>
+            <div class="project-meta">
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">2026</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">TypeScript, Node, Java</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Live demo</span>
+            </div>
+            <p class="fs-5 mx-auto" style="max-width: 42rem;">A Minecraft bot that is not allowed to look at the world, and the web editor for the map it works from.</p>
+        </header>
+        <section class="prose">
+            <p class="fs-5">CivRTS is a side project I started in October 2026. It is a bot for CivMC, a Minecraft server where bots are
+        allowed as long as they play by strict rules, plus a web editor where I draw and manage the map the bot works
+        from. I'm a web developer, and most of the work in here turned out to be web work: a WebSocket protocol, a Node
+        and Postgres backend, and a Three.js editor that has to stay responsive while the map keeps changing under it.</p>
+            <p class="fs-5">Below is the real editor. There is no Minecraft behind it and no server either, so I wrote a small stand-in for
+        both that runs inside this page. Everything you do stays in your own tab, and a reload puts it back the way it was.</p>
+        </section>
+        <section class="live-demo">
+            <iframe src="./civ-rts/index.html?demo" title="CivRTS editor running against a simulated game" loading="lazy"></iframe>
+            <p class="figure-caption mt-2 prose">Hold the right mouse button to look around, WASD to fly, scroll to change speed. The panel on the right has a few things to try. The 3D view needs WebGL, so if it stays empty your browser has hardware acceleration turned off. <a href="./civ-rts/index.html?demo">Open the demo on its own page.</a></p>
+        </section>
+        <section class="prose">
+      <h2>The rule that shaped everything</h2>
+      <p class="fs-5">
+        CivMC lets you run a bot, but the bot may not read the world. It can know its own position, its inventory, its
+        health and the chat lines the server sends, and that is about it. Asking the game which block is in front of you
+        is already over the line. So the bot is blind. It works from a map of its own, which I call the mind map, and
+        that map only fills up from things a normal player would also know. A cell I stood in must be air and the block
+        under my feet must be solid. When I punch a reinforced block, the server tells me its coordinates in chat.
+      </p>
+      <p class="fs-5">
+        A rule like that is easy to break by accident, because the forbidden call is usually the convenient one. There
+        is a test that scans the mod's source for the game APIs that would cross the line (block lookups, ray casts,
+        entity queries, the crosshair result) and fails the build when one shows up. Problems like "the bot clicked the
+        wrong chest" then have to be solved the slow way, with geometry on the mind map.
+      </p>
+        </section>
+        <section class="prose">
+      <h2>Three programs, one protocol</h2>
+      <div class="row g-3 my-2">
+                <div class="col-md-4"><div class="flow-box"><b>Fabric mod</b>Java 21. Reads my pose, presses vanilla keys, runs the tasks.</div></div>
+                <div class="col-md-4"><div class="flow-box"><b>Backend</b>Node, Fastify, Postgres. Stores the map, merges edits, plans routes.</div></div>
+                <div class="col-md-4"><div class="flow-box"><b>Editor</b>TypeScript and Three.js. Shows the map, lets me paint it and order the bot around.</div></div>
+            </div>
+      <p class="fs-5">
+        The three talk JSON over one WebSocket, and the map travels as 16x16x16 sections of two bytes per cell,
+        compressed with zlib. Having the same logic in two languages is where bugs like to hide, so the chunk codec and
+        the pathfinder each exist in Java and in TypeScript, and both sides are tested against the same fixture files.
+        If the Java planner and the Node planner ever disagree on a route, a test fails on one of them.
+      </p>
+      <p class="fs-5">
+        The logic of the mod has no Minecraft imports at all. Pathfinding, the task scheduler, the storage rules and the
+        guards live in a plain Java module, and the Minecraft side is a thin layer around it that reads my pose and
+        presses keys. That split is why I can test a full chest-sorting run without starting the game.
+      </p>
+        </section>
+        <section class="prose">
+      <h2>Planning a route</h2>
+      <p class="fs-5">
+        Routes are planned on the server, because the game client only keeps a small window of the map in memory. The
+        planner is A* over a 3D grid, with a handful of rules that came out of the bot walking into things. It may drop
+        up to three blocks, but only when the column it falls through is really open all the way down. A step up needs
+        headroom for the jump. Chests count as blocked even when nobody ever confirmed them. Elevator pads link to the
+        nearest pad above and below and to nothing else, because linking every pad to every other pad gave a quadratic
+        number of edges and routes that bounced between floors.
+      </p>
+      <p class="fs-5">
+        A search has a node limit and a time limit, and when it gives up it says why, so the client can decide what to
+        do next. It also hands control back to the event loop every 256 expansions. Without that the whole search ran in
+        a single turn, the server stopped handling position updates while it was planning, and a newer request had no
+        way to cancel the old one.
+      </p>
+        </section>
+        <section class="prose">
+      <h2>When the map is wrong</h2>
+      <p class="fs-5">
+        The map is a belief, and beliefs go stale. When the bot tries a step and does not arrive, it marks that column
+        as a wall on the map, sends the cell it failed to enter along with its next plan request, and tries another way
+        round. In the demo the south door of the warehouse is bricked up in the simulated world while the map still
+        shows it open, so the third button lets you watch this happen. The opposite case is in there too. The east yard
+        is real but unmapped, and when the player walks into it the map gains a strip of floor and nothing else, because
+        that is all a pose can tell you.
+      </p>
+        </section>
+        <section class="prose">
+      <h2>Storage</h2>
+      <p class="fs-5">
+        Chests get a category, and a clean and sort run empties the dump chests into the right homes in trips the size
+        of one inventory. Most of the work was in the details. Room in a chest is counted per item, because a chest that
+        is full for cobblestone can still take a stack that tops up something else. Chests the bot can already reach
+        from where it stands are opened without walking, which needs a reach and line of sight check done entirely on
+        the mind map. When a category runs out of space the bot claims a chest from a free pool and carries on, and when
+        the pool is empty it puts the leftovers back and tells me which category needs more chests.
+      </p>
+        </section>
+        <section class="prose">
+      <h2>Keeping it fast</h2>
+      <p class="fs-5">
+        The first version decompressed the whole map when I joined the server, about 3,700 sections and 30 MB, and never
+        let go of it. Now the client keeps a compressed index and only decodes the 27 sections around the player, which
+        is around 220 KB, and loads anything else when something asks for it. The same round of work removed a full
+        re-upload of the map on every reconnect (it now sends only what changed while offline), a count over every cell
+        on every frame (the count is kept up to date on write), and an autosave that wrote the file on the game thread
+        (it takes a snapshot on the tick and writes on a worker, to a temp file that gets moved into place, so a crash
+        can't leave half a file behind).
+      </p>
+        </section>
+        <section class="prose">
+      <h2>The editor</h2>
+      <p class="fs-5">
+        The editor draws the map as chunked voxel meshes and rebuilds only the sections that changed. You can box
+        select, paint, copy and paste with a ghost you move into place, save blueprints, and undo. Undo was the fiddly
+        one. It has to put back the exact previous cell on the server, including cells nobody had edited before, so
+        those writes carry a flag that skips the normal merge rule where a user edit beats whatever the bot learned.
+      </p>
+        </section>
+        <section class="prose">
+      <h2>How this demo works</h2>
+      <p class="fs-5">
+        The editor on this page is the normal build. Its socket class has one extra branch: in demo mode it is handed an
+        object that behaves like a WebSocket and has a small backend on the other end, in the same tab. That backend
+        generates a warehouse, keeps two copies of it (what is really there and what the bot believes), and simulates a
+        player at 20 ticks per second. Routes come from the same planner file the Node server runs, bundled as it is.
+        Messages still go through JSON in both directions, so the editor can't tell the difference.
+      </p>
+      <p class="fs-5">
+        Some things are left out. Mining, building and the scan that probes blocks through server chat have no stand-in
+        here, and the buttons for them only say so in the log. Painting on the map also does not change the simulated
+        world, which is the point: draw a floor that isn't there and the bot will find out the hard way.
+      </p>
+        </section>
+        <section class="prose">
+      <h2>What I would do differently</h2>
+      <p class="fs-5">
+        The editor's main file has grown to about 5,300 lines and should have been split up a while ago. It is also a
+        project with one user, so none of it has been under real load. The tests are the part I trust most. There are
+        264 on the Java side and around 170 in TypeScript, and the two planners and the two codecs are checked against
+        the same fixtures.
+      </p>
+      <p class="text-secondary-emphasis">Java 21, Fabric, Node, Fastify, Postgres, TypeScript, Three.js, Vite, Vitest, JUnit.</p>
+        </section>
+
+        <p class="back-link">
+            <a href="index.html#projects" class="btn bg-read rounded-5">Back to projects</a>
+        </p>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+</body>
+</html>
