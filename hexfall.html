@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hexfall is a first-person co-op tower defense on a hex grid, made by Nick Voorham in Godot and C# with a multi-agent coding setup he designed.">
+    <title>Hexfall - Nick Voorham</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="./css/style.css?vs=13" rel="stylesheet">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <script src="componentloader.js"></script>
+    <style>
+        .prose { max-width: 46rem; margin-left: auto; margin-right: auto; }
+        .flow-box { background: #344648; border-radius: 8px; padding: 14px 16px; height: 100%; }
+        .flow-box b { display: block; }
+        .stat { background: #344648; border-radius: 8px; padding: 18px; height: 100%; text-align: center; }
+        .stat .big { font-size: 1.6rem; font-weight: 600; color: #96c0ff; display: block; }
+        .calc input[type=range] { width: 100%; }
+        .bar { height: 26px; border-radius: 6px; background: #6b7b80; transition: width 0.2s; min-width: 2px; }
+        .bar.after { background: #96c0ff; }
+    </style>
+</head>
+<body class="project-page text-light">
+    <div class="container py-5">
+        <header class="project-hero text-center">
+            <h1 class="project-title">Hexfall</h1>
+            <div class="project-meta">
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">2026, in development</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Godot, C#</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Co-op, 1 to 4 players</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Working title</span>
+            </div>
+            <p class="fs-5 mx-auto" style="max-width: 42rem;">A first-person co-op tower defense on a 3D hex grid. Explore, build, and hold the core against the horde. It is my own game, and I build it with a team of AI agents that I designed and direct.</p>
+        </header>
+
+        <section>
+            <div class="row g-4 my-2"><div class="col-12">
+                <figure class="figure mb-0 w-100">
+                    <img src="img/hexfall-wave-overview.jpg" class="w-100 rounded" alt="Aerial view of an island at dusk with thousands of creatures streaming from a dark portal tower around a walled base" loading="lazy">
+                    <figcaption class="figure-caption mt-2">Wave 24: 4,759 creatures come through the portal and flow around the walls toward the base. The art is placeholder and is being replaced.</figcaption>
+                </figure>
+            </div></div>
+        </section>
+
+        <section class="row align-items-center g-4">
+            <div class="col-lg-8">
+            <h2>The game</h2>
+            <p class="fs-5">You wake up in a strange land next to a glowing core. By day you explore forests, ruins, and caves for loot and knowledge, and you build. Then the horde comes through a portal and crosses the hex terrain toward the core. If the core falls, the run is over.</p>
+            <p class="fs-5 mb-0">It plays alone or with up to four people, and nothing in it needs more than one player. About 15 people have playtested it so far. Before this I made <a href="protocol-kardashev.html">Protocol Kardashev</a>, which playtesters found too hard to understand. Hexfall is what I built from that lesson, and this one people actually enjoy.</p>
+            </div>
+            <div class="col-lg-4">
+                <figure class="figure mb-0 w-100">
+                    <img src="img/hexfall-campfire.jpg" class="w-100 rounded" alt="Another player standing at a campfire in the base" loading="lazy">
+                    <figcaption class="figure-caption mt-2">A friend at the campfire between waves.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="prose">Building and defending</h2>
+            <p class="fs-5 prose">Walls can be used to steer the horde to follow a longer path. You shape the route the creatures take, and put towers and traps where that route gets narrow. Weather matters too: in wet ground fire is weaker and lightning jumps further.</p>
+            <div class="row g-4 my-2"><div class="col-12">
+                <figure class="figure mb-0 w-100">
+                    <img src="img/hexfall-build-during-wave.jpg" class="w-100 rounded" alt="Build mode open during a fight: a column of creatures passes a lake under tower fire, with a panel of traps, towers, and buffs on the right" loading="lazy">
+                    <figcaption class="figure-caption mt-2">Build mode during a wave. Traps, towers, and buffs can be placed while the fight is going on.</figcaption>
+                </figure>
+            </div></div>
+            <div class="row g-4 my-2"><div class="col-12">
+                <figure class="figure mb-0 w-100">
+                    <img src="img/hexfall-wave-36.jpg" class="w-100 rounded" alt="First-person view from a wall: a dense crowd of burning creatures pushes along a zigzag wall lined with towers, with the portal tower behind" loading="lazy">
+                    <figcaption class="figure-caption mt-2">Wave 36 in a four-player session, seen from the wall.</figcaption>
+                </figure>
+            </div></div>
+            <div class="row g-4 my-2"><div class="col-12">
+                <figure class="figure mb-0 w-100">
+                    <img src="img/hexfall-island-topdown.jpg" class="w-100 rounded" alt="Top-down view of the whole island with the horde curving around the base in two arms" loading="lazy">
+                    <figcaption class="figure-caption mt-2">The whole island from above. The horde splits into two arms around the base.</figcaption>
+                </figure>
+            </div></div>
+            <div class="row g-4 my-2 align-items-center">
+                <div class="col-lg-7"><figure class="figure mb-0 w-100"><img src="img/hexfall-wave-map.jpg" class="w-100 rounded" alt="In-game map with biomes, walls, and a red overlay showing where the horde is" loading="lazy"><figcaption class="figure-caption mt-2">The same moment on the map with the wave overlay. Red is the horde.</figcaption></figure></div>
+                <div class="col-lg-5"><p class="fs-5 mb-0">The horde finds its own way with flow fields, so every wall you place changes the red shape on this map. Other overlays show biomes, tower coverage, and paths.</p></div>
+            </div>
+        </section>
+
+        <section class="prose">
+            <h2>How it is built</h2>
+            <p class="fs-5">The technical design is mine. These are the decisions that shape everything else:</p>
+            <ul class="fs-5 feature-list ps-4">
+                <li><b>A simulation separate from the engine.</b> The game rules are pure C# with no Godot references. Godot draws what the simulation says.</li>
+                <li><b>Deterministic lockstep multiplayer.</b> A horde is too big to send over the network. One player hosts and puts everyone's inputs in order, and every player runs the same simulation. Only inputs, player positions, and checksums go over the wire.</li>
+                <li><b>No floating point in game state.</b> Distances are whole millimetres and time is whole ticks, so every machine gets exactly the same result.</li>
+                <li><b>Creatures as plain data.</b> Enemies, projectiles, and workers are rows of data that systems run over. The design target is 20,000 active enemies at 20 simulation ticks per second.</li>
+                <li><b>Content is data too.</b> Balance, items, sounds, and structures live in data files, and an in-game editor changes them live for everyone in the session.</li>
+            </ul>
+        </section>
+
+        <section class="prose">
+            <h2>A team of agents</h2>
+            <p class="fs-5">I wrote code professionally for four years. For Hexfall I moved to the role of designer, architect, and reviewer. The code is written by AI agents, in a setup I designed.</p>
+            <p class="fs-5">There are seven orchestrator agents, each with a strict lane: features, bugs, performance, logging, player reports, research, and one that chairs meetings and turns my requests into backlog items. An orchestrator hands each backlog item to a sub-agent that works in its own copy of the repository, then merges and reports.</p>
+        </section>
+        <section>
+            <div class="row g-3">
+                <div class="col-md-4"><div class="flow-box"><b>Lanes do not overlap</b>Work never moves between lanes to balance load. That keeps two agents from changing the same thing.</div></div>
+                <div class="col-md-4"><div class="flow-box"><b>One merge at a time</b>Merges go through a lock and a verify script per lane, with one version bump per verified batch.</div></div>
+                <div class="col-md-4"><div class="flow-box"><b>Checks before anything ships</b>Unit tests, in-game tests with two connected players, and a lockstep check run before a push. UI changes are rendered and reviewed at two resolutions.</div></div>
+            </div>
+        </section>
+        <section class="prose">
+            <h2>Replacing the placeholder art</h2>
+            <p class="fs-5">The first models and sounds were made with AI so the game could be played early. I am replacing them one by one with my own.</p>
+        </section>
+        <section>
+            <div class="row g-4 my-2"><div class="col-lg-7 mx-auto">
+                <figure class="figure mb-0 w-100">
+                    <img src="img/hexfall-goblin-model.jpg" class="w-100 rounded" alt="Low-poly goblin head with a long nose and a skeleton rig in a 3D modelling tool" loading="lazy">
+                    <figcaption class="figure-caption mt-2">A goblin with its rig, on the way into the game.</figcaption>
+                </figure>
+            </div></div>
+        </section>
+        <section class="prose">
+            <p class="fs-5">The repository has over 10,000 commits and more than 1,600 in-game tests. My part is deciding what gets built, how the systems fit together, reading what comes back, and playtesting it with real people.</p>
+            <p class="fs-5 mb-0">There is no public build yet. I am happy to show the game and the agent setup in a call.</p>
+        </section>
+
+        <p class="back-link">
+            <a href="index.html#projects" class="btn bg-read rounded-5">Back to projects</a>
+        </p>
+    </div>
+    <script src="lightbox.js?v=2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

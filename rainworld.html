@@ -6,10 +6,9 @@
     <title>Rain World: Singularity Bomb - Nick Voorham</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link href="./css/style.css?vs=9" rel="stylesheet">
-    <script src="jquery.js"></script>
+    <link href="./css/style.css?vs=13" rel="stylesheet">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <script src="componentloader.js"></script>
-    <script>$(function () {load("navbar-project");})</script>
 </head>
 <body class="project-page text-light">
     <div class="container py-5">
@@ -29,20 +28,16 @@
 
         <section class="row align-items-center g-4">
             <div class="col-lg-6">
-                <h2>Rain World</h2>
-                <p class="fs-5">Rain World is dark and unfair, and somehow still beautiful in that decaying way that sticks with you. You spend a long time fighting the ecosystem before you figure out how it works and what role you play in it. After that it shifts a bit: you stop treating everything as an enemy and start living inside the world instead. It's not for everyone, and newcomers get chewed up for a while, but I got attached anyway.</p>
+                <h2>How I got in</h2>
+                <p class="fs-5">Rain World has no modding tools and no public source. I opened the game's DLL in dnSpy, read how the C# was put together, and started changing it: decompile, inject my own C#, and where the decompiler could not produce code that compiled back, edit the IL by hand.</p>
+                <p class="fs-5 mb-0">I started small, changing a rock's impact force to see what happened. Then I took the explosive parts of a grenade and put them on something stranger. That experiment became the Singularity Bomb.</p>
             </div>
             <div class="col-lg-6">
                 <figure class="figure mb-0 w-100">
                     <img src="img/Singularity bomb.png" class="w-100 small-image rounded" alt="Slugcat next to a Singularity Bomb">
-                    <figcaption class="figure-caption mt-2">The bomb in-world: dark orb, bright core, those little mycelia tendrils on top.</figcaption>
+                    <figcaption class="figure-caption mt-2">The bomb in the game: dark orb, bright core, small tendrils on top.</figcaption>
                 </figure>
             </div>
-        </section>
-
-        <section>
-            <h2>Digging in the code</h2>
-            <p class="fs-5">The game felt special enough that I wanted to see what was hiding under it, not just in the map but in the code. I opened it in dnSpy and started reading how Joar Jakobsson had put the C# together. I'd tweak a rock's impact force, see what happened when it hit something, push numbers until the behaviour felt wrong in an interesting way. At some point I wondered what would happen if I took the explosive bits from a grenade and put them on something stranger. That experiment turned into the singularity bomb.</p>
         </section>
 
         <section>
@@ -57,14 +52,14 @@
             <figure class="figure w-100 my-4 text-center">
                 <img
                     src="gif/SingularityBombDetonation.gif"
-                    class="small-image rounded media-thumb"
+                    class="small-image rounded media-thumb" loading="lazy"
                     alt="Singularity Bomb detonation from Rain World wiki"
                 >
                 <figcaption class="figure-caption mt-2">Detonation gif from the
                     <a href="https://rainworld.miraheze.org/wiki/File:SingularityBombDetonation.gif" target="_blank" rel="noopener noreferrer">Rain World Wiki</a>
                     (click to enlarge).</figcaption>
             </figure>
-            <p class="fs-5">What shipped is roughly that sequence: a delayed blast of about four seconds, a pull into a kill zone that can take Guardians, stun and knockback for everything else in the room, and visual distortion that hangs around after it stops being lethal. Community work that made it into Downpour. I'm credited for the Singularity Grenade and the Cloak.</p>
+            <p class="fs-5">What shipped is roughly that sequence: a delayed blast of about four seconds, a pull into a kill zone that can take Guardians, stun and knockback for everything else in the room, and visual distortion that hangs around after it stops being lethal. Community work that made it into Downpour. I'm credited for the Singularity Bomb and the Cloak.</p>
         </section>
 
         <section>
@@ -78,6 +73,6 @@
     </div>
 
     <script src="lightbox.js?v=2"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </body>
 </html>

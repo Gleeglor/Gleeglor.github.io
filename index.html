@@ -3,271 +3,330 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nick Voorham</title>
+    <meta name="description" content="Nick Voorham, full-stack web developer in Alkmaar. Four years of professional work in Python, TypeScript, Vue, React, and PHP, with work projects, live demos, and own projects.">
+    <title>Nick Voorham - Full-stack Web Developer</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link href="./css/style.css?vs=10" rel="stylesheet">
+    <link href="./css/style.css?vs=13" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- <script type="application/javascript" src="./fixed.js"></script> -->
     <script type="module" src="js/boids/main.js"></script>
 </head>
 <body>
     <nav class="navbar navbar-dark sticky-top navbar-expand-lg bg-sight-1">
         <div class="container">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="navbar-brand" href="#top">Nick Voorham</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="nav collapse navbar-collapse" id="navbarSupportedContent">
+            <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
-                    <!-- HOME with dropdown -->
-                    <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle active" href="#" id="homeDropdown" role="button">
-                        <i class="fas fa-home"></i> Home
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-dark bg-sight-1" aria-labelledby="homeDropdown">
-                        <li><a class="dropdown-item" href="#about-me"><i class="fas fa-user"></i> About Me</a></li>
-                        <li><a class="dropdown-item" href="#skills"><i class="fas fa-code"></i> Skills</a></li>
-                        <li><a class="dropdown-item" href="#projects"><i class="fas fa-folder-open"></i> Projects</a></li>
-                    </ul>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#work">Work projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Own projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
                 </ul>
+                <a class="btn bg-read rounded-5" href="nick-voorham-cv.pdf">Download CV</a>
             </div>
         </div>
     </nav>
 
-    <div class="container-fluid bg-sight-1">
+    <div class="container-fluid bg-sight-1" id="top">
         <div class="container-fluid bg-sight-3">
             <div class="container">
                 <canvas id="boids-canvas" style="pointer-events: none;" class="end-0 top-0 position-fixed w-100 h-100"></canvas>
-                
+
                 <div class="py-5 position-relative">
                     <div class="container-element bg-sight-2 text-light container p-5 rounded">
-                        <div class="row ">
-                            <div class="col-sm-12 mt-auto mb-auto col-lg-6 col-xl-5">
+                        <div class="row">
+                            <div class="col-sm-12 mt-auto mb-auto col-lg-5 col-xl-4">
                                 <figure class="figure">
-                                    <img src="img/Me.jpg" class="rounded img-fluid" alt="A picture of Nick Voorham.">
+                                    <img src="img/Me.jpg" class="rounded img-fluid" alt="Nick Voorham">
                                 </figure>
                             </div>
-                            <div class="col-sm-12 col-lg-6">
-                                <h2 id="about-me" class="fs-1 text-left mb-3">About me</h2>
+                            <div class="col-sm-12 col-lg-7 col-xl-8">
+                                <h1 class="fs-1 mb-1">Nick Voorham</h1>
+                                <p class="fs-4 blue mb-3">Full-stack Web Developer · AI-driven development</p>
                                 <hr>
-                                <div class="row">
-                                    <p class="fs-5">My name is Nick Voorham. I'm an aspiring game developer, and I'm credited on Rain World: Downpour for the Singularity Bomb and Cloak. In my spare time I build game prototypes in C, Java, and similar languages, and I've been getting more into Entity Component Systems along the way.
-                                    </p>
+                                <p class="fs-5">Full-stack web developer with four years of professional work in Python, TypeScript, Vue, React, and PHP. Strongest in backend and data: pipelines and database design.</p>
+                                <p class="fs-5">I work AI-first: I design multi-agent coding setups and direct and review what they build. I have been building things with code since I was 13.</p>
+                                <p class="fs-5">Based in Alkmaar, Noord-Holland. Available now.</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="nick-voorham-cv.pdf" class="btn bg-read rounded-5">Download CV</a>
+                                    <a href="mailto:nick.voorham@gmail.com" class="btn btn-secondary" aria-label="Email"><i class="bi bi-envelope"></i> nick.voorham@gmail.com</a>
+                                    <a href="https://www.linkedin.com/in/nick-voorham-9aa48b170/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                                    <a href="https://github.com/gleeglor" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="GitHub"><i class="bi bi-github"></i></a>
                                 </div>
-                                <h2 class="fs-1 text-left mb-3 w-100 ">My goal</h2>
-                                <hr>
-                                <p class="fs-5">
-                                    I want to make games where you can poke at complicated ideas until they start to make sense: physics, math, cosmology, that kind of thing. The hope is that playing with the systems teaches you more than reading about them alone.
-                                </p>
-                                <div class="gap-2 row">
-                                    <div>
-                                        <a href="https://github.com/gleeglor" target="_blank" rel="noopener noreferrer" role="button" class="btn btn-secondary w-auto" aria-label="GitHub">
-                                            <i class="bi bi-github"></i>
-                                        </a>
-                                        <a href="https://www.linkedin.com/in/nick-voorham-9aa48b170/" target="_blank" rel="noopener noreferrer" role="button" class="btn btn-secondary w-auto" aria-label="LinkedIn">
-                                            <i class="bi bi-linkedin"></i>
-                                        </a>
-                                        <a href="mailto:gleeglor@gmail.com" role="button" class="btn btn-secondary w-auto" aria-label="Email">
-                                            <i class="bi bi-envelope"></i>
-                                        </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="py-5 position-relative">
+                    <div class="container-element bg-sight-2 text-light container p-5 rounded">
+                        <h2 id="experience" class="fs-1 mb-3">Experience</h2>
+                        <hr>
+                        <div class="row gy-4">
+                            <div class="col-12 col-lg-6">
+                                <h3 class="fs-4 mb-1">Web Developer, Boring Digital</h3>
+                                <p class="blue">Feb 2024 - Feb 2026 · team of 3, later 4</p>
+                                <ul class="fs-5 ps-4">
+                                    <li>Product work on <a class="blue" href="https://energieloketten.nl" target="_blank" rel="noopener noreferrer">energieloketten.nl</a>, used by over 150 municipalities.</li>
+                                    <li>Frontend in HTML, CSS, Vue, React, and TypeScript on a live site.</li>
+                                    <li>Backend in Flask, FastAPI, and CodeIgniter, with Azure Durable Functions, Azure Service Bus, Directus, and Docker.</li>
+                                    <li>Direct client contact, and the tests that ran on every deployment with Azure Pipelines.</li>
+                                </ul>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <h3 class="fs-4 mb-1">Web Developer, Picturae</h3>
+                                <p class="blue">Sep 2021 - Aug 2023 · team of about 10</p>
+                                <ul class="fs-5 ps-4">
+                                    <li>Hired into a Scrum team after a six-month internship in my final study year.</li>
+                                    <li>Maintained and upgraded about 200 Joomla sites, including legacy versions.</li>
+                                    <li>PHP with Laravel and Zend 2, JavaScript, MongoDB, PostgreSQL, and Docker.</li>
+                                    <li>Thousands of JSON configurations for search filters and metadata on clients' image collections.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="py-5 position-relative">
+                    <div class="bg-sight-4 text-light container p-5 rounded">
+                        <h2 id="work" class="fs-1 text-center mb-3">Work projects</h2>
+                        <p class="text-center fs-5">Built at Boring Digital. The code belongs to the company, so these pages explain the design with diagrams and a rebuilt demo on made-up data.</p>
+                        <hr>
+                        <div class="row gy-5">
+                            <div class="col-12 col-md-6">
+                                <div class="card bg-sight-3 h-100">
+                                    <div class="card-body p-0 text-light">
+                                        <div class="image-container">
+                                            <img src="img/energy-pipeline.svg" class="w-100" alt="Diagram of the energy meter data pipeline" loading="lazy">
+                                            <div class="overlay p-4 d-flex align-items-end">
+                                                <h3 class="fs-3">Energy meter data pipeline</h3>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 pt-3">
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Work</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Python</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Azure</span>
+                                            <p class="card-text">ETL pipeline for about 5,000 electricity, gas, and water meters. Extraction went from 2 hours to 15 minutes per endpoint per day, and reading a million records from 10 seconds to under 1.</p>
+                                            <a href="energy-pipeline.html" class="card-link rounded-5 btn bg-read" aria-label="Read more about Energy meter data pipeline">Read more</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="card bg-sight-3 h-100">
+                                    <div class="card-body p-0 text-light">
+                                        <div class="image-container">
+                                            <img src="img/nova-particles.svg" class="w-100" alt="Diagram of a message template being filled in two passes" loading="lazy">
+                                            <div class="overlay p-4 d-flex align-items-end">
+                                                <h3 class="fs-3">Nova Particles</h3>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 pt-3">
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Work</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Templating engine</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Live demo</span>
+                                            <p class="card-text">Lets users personalize messages with placeholders like {{FIRST_NAME}}, set up through configuration only. The page has a working rebuild of the two-pass parser you can type into.</p>
+                                            <a href="nova-particles.html" class="card-link rounded-5 btn bg-read" aria-label="Read more about Nova Particles">Read more</a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <div class="py-5 position-relative">
+                    <div class="bg-sight-4 text-light container p-5 rounded">
+                        <h2 id="projects" class="fs-1 text-center mb-3">Own projects</h2>
+                        <hr>
+                        <div class="row gy-5">
+                            <div class="col-12 col-md-6">
+                                <div class="card bg-sight-3 h-100">
+                                    <div class="card-body p-0 text-light">
+                                        <div class="image-container">
+                                            <img src="img/Singularity bomb.png" class="w-100 small-image" alt="Rain World Singularity Bomb" loading="lazy">
+                                            <div class="overlay p-4 d-flex align-items-end">
+                                                <h3 class="fs-3">Rain World: Downpour</h3>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 pt-3">
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Official DLC</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">C#</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">2023</span>
+                                            <p class="card-text">Credited on Rain World: Downpour for the Singularity Bomb and the Cloak. Built by decompiling the game, injecting C#, and editing IL where needed.</p>
+                                            <a href="rainworld.html" class="card-link rounded-5 btn bg-read" aria-label="Read more about Rain World: Downpour">Read more</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="card bg-sight-3 h-100">
+                                    <div class="card-body p-0 text-light">
+                                        <div class="image-container">
+                                            <img src="img/hexfall-wave-overview.jpg" class="w-100" alt="Hexfall: thousands of creatures streaming around a walled base" loading="lazy">
+                                            <div class="overlay p-4 d-flex align-items-end">
+                                                <h3 class="fs-3">Hexfall</h3>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 pt-3">
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Game</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Godot, C#</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">In development</span>
+                                            <p class="card-text">Co-op tower defense for 1 to 4 players, playtested with about 15 players. Built with a multi-agent coding setup I designed: I am the designer, architect, and reviewer.</p>
+                                            <a href="hexfall.html" class="card-link rounded-5 btn bg-read" aria-label="Read more about Hexfall">Read more</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="card bg-sight-3 h-100">
+                                    <div class="card-body p-0 text-light">
+                                        <div class="image-container">
+                                            <img src="img/CivRTS storage.jpg" class="w-100 small-image" alt="CivRTS storage interface in the web editor" loading="lazy">
+                                            <div class="overlay p-4 d-flex align-items-end">
+                                                <h3 class="fs-3">CivRTS</h3>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 pt-3">
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Web</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">TypeScript, Node</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Live demo</span>
+                                            <p class="card-text">A Minecraft bot that is not allowed to read the world, and the web editor for its map. The page runs the real editor against a simulated game in your browser.</p>
+                                            <a href="civ-rts.html" class="card-link rounded-5 btn bg-read" aria-label="Read more about CivRTS">Read more</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="card bg-sight-3 h-100">
+                                    <div class="card-body p-0 text-light">
+                                        <div class="image-container">
+                                            <img src="img/MESS belt simulator.jpg" class="w-100 small-image" alt="MESS belt simulator showing a network and its time-space diagram" loading="lazy">
+                                            <div class="overlay p-4 d-flex align-items-end">
+                                                <h3 class="fs-3">MESS</h3>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 pt-3">
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Mod</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Lua</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Live demo</span>
+                                            <p class="card-text">A belt-driven storage network for Barotrauma, with a simulator that replays the real mod code so you can watch the traffic rules do their work.</p>
+                                            <a href="mess.html" class="card-link rounded-5 btn bg-read" aria-label="Read more about MESS">Read more</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="card bg-sight-3 h-100">
+                                    <div class="card-body p-0 text-light">
+                                        <div class="image-container">
+                                            <img src="img/Protocol Kardashev menu.png" class="w-100" alt="Protocol Kardashev main menu" loading="lazy">
+                                            <div class="overlay p-4 d-flex align-items-end">
+                                                <h3 class="fs-3">Protocol Kardashev</h3>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 pt-3">
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Game</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Prototype</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">2026</span>
+                                            <p class="card-text">A game about expanding up the Kardashev scale by designing your own machines. Playtests showed the idea was too complex to explain, which led to Hexfall.</p>
+                                            <a href="protocol-kardashev.html" class="card-link rounded-5 btn bg-read" aria-label="Read more about Protocol Kardashev">Read more</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="card bg-sight-3 h-100">
+                                    <div class="card-body p-0 text-light">
+                                        <div class="image-container">
+                                            <img src="img/Space shooter.png" class="w-100 small-image" alt="Space shooter gameplay" loading="lazy">
+                                            <div class="overlay p-4 d-flex align-items-end">
+                                                <h3 class="fs-3">Space shooter</h3>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 pt-3">
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Game</span>
+                                            <span class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">2017</span>
+                                            <p class="card-text">A top-down shooter with enemy attack patterns and a grid-based ship designer. One of the first things I finished.</p>
+                                            <a href="space-shooter.html" class="card-link rounded-5 btn bg-read" aria-label="Read more about Space shooter">Read more</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="py-5 position-relative">
+                    <div class="container-element bg-sight-2 text-light container p-5 rounded">
+                        <h2 id="skills" class="fs-1 mb-3">Skills</h2>
+                        <hr>
+                        <div class="row gy-3">
+                            <div class="col-12 col-md-6"><h3 class="fs-4">Languages</h3><p class="fs-5 mb-0">JavaScript, TypeScript, Python, PHP, C#, SQL</p></div>
+                            <div class="col-12 col-md-6"><h3 class="fs-4">Frontend</h3><p class="fs-5 mb-0">HTML, CSS, Vue.js, React</p></div>
+                            <div class="col-12 col-md-6"><h3 class="fs-4">Backend</h3><p class="fs-5 mb-0">Flask, FastAPI, Laravel, CodeIgniter, Zend 2</p></div>
+                            <div class="col-12 col-md-6"><h3 class="fs-4">Data</h3><p class="fs-5 mb-0">PostgreSQL, MongoDB, ETL, pandas, SQLAlchemy, Pydantic</p></div>
+                            <div class="col-12 col-md-6"><h3 class="fs-4">Cloud / DevOps</h3><p class="fs-5 mb-0">Docker, Azure Pipelines, Durable Functions, Service Bus, Git</p></div>
+                            <div class="col-12 col-md-6"><h3 class="fs-4">CMS</h3><p class="fs-5 mb-0">Joomla, Directus</p></div>
+                            <div class="col-12 col-md-6"><h3 class="fs-4">AI</h3><p class="fs-5 mb-0">Agentic coding, agent orchestration</p></div>
+                            <div class="col-12 col-md-6"><h3 class="fs-4">Spoken</h3><p class="fs-5 mb-0">Dutch (native), English (fluent)</p></div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="py-5 position-relative">
                     <div class="container-element bg-sight-2 text-light container p-5 rounded">
                         <h2 id="the-boids" class="fs-1 text-left mb-3">Boids</h2>
+                        <hr>
+                        <p class="fs-5">A flocking simulation with a quadtree for neighbour lookups, written in plain JavaScript modules. It runs behind this page.</p>
 
                         <div id="boids-settings-panel" class="settings-panel row">
-                            <span class="col-6 fs-3">Updates per second <span id="indicator_updates_per_second">(20)</span></span>
+                            <span class="col-6 fs-5">Updates per second <span id="indicator_updates_per_second">(20)</span></span>
                             <input class="col-6" id="slider_updates_per_second" type="range" step="1" min="1" max="60" value="20">
                             
-                            <span class="col-6 fs-3">Boids max speed <span id="indicator_boid_max_speed">(6)</span></span>
+                            <span class="col-6 fs-5">Boid max speed <span id="indicator_boid_max_speed">(6)</span></span>
                             <input class="col-6" id="slider_boid_max_speed" type="range" step="1" min="1" max="60" value="6">
 
-                            <span class="col-6 fs-3">Boids speed <span id="indicator_boid_acceleration">(600)</span></span>
+                            <span class="col-6 fs-5">Boid acceleration <span id="indicator_boid_acceleration">(600)</span></span>
                             <input class="col-6" id="slider_boid_acceleration" type="range" step="1" min="300" max="6000" value="600">
 
-                            <span class="col-6 fs-3">Boids size <span id="indicator_boid_size">(10)</span></span>
+                            <span class="col-6 fs-5">Boid size <span id="indicator_boid_size">(1)</span></span>
                             <input class="col-6" id="slider_boid_size" type="range" step="0.1" min="0.1" max="10" value="1">
 
-                            <span class="col-6 fs-3">Boid count <span id="indicator_boid_count">(125)</span></span>
+                            <span class="col-6 fs-5">Boid count <span id="indicator_boid_count">(125)</span></span>
                             <input class="col-6" id="slider_boid_count" type="range" step="1" min="0" max="1200" value="125">
 
-                            <button id="rainbow" class="col-6 btn btn-lg mt-2 btn-primary">Gamer mode</button>
+                            <button id="rainbow" class="col-6 btn mt-2 btn-primary">Rainbow colours</button>
                             
                             <br>
-                            <button id="show-quad-tree" class="col-6 btn mt-4 btn-lg btn-primary">Show quadtree</button>
+                            <button id="show-quad-tree" class="col-6 btn mt-2 btn-primary">Show quadtree</button>
                             
                         </div>
                         <br>
                         <div id="release-settings-panel" class="settings-panel row">
-                            <button id="release-the-boids" class="col-6 btn-lg p-3 btn btn-danger">Release... The boids...</button>
+                            <button id="release-the-boids" class="col-6 btn btn-secondary">Release the boids</button>
                         </div>
                     </div>
-                    <div id="boids-box" class="vh-100 d-flex border">
+                    <div id="boids-box" class="d-flex border rounded mt-3" style="height: 50vh;">
                         <div style="height: 50%" class="position-box">
-                            <h1 id="boids-text-1" style="display: none" class="lg-text center text-dark">3</h1>
-                            <h2 id="boids-text-2" style="display: none" class="lg-text center text-dark">2</h2>
-                            <h2 id="boids-text-3" style="display: none" class="lg-text center text-dark">1</h2>
-                            <h2 id="boids-text-4" style="display: none" class="lg-text center text-dark">GOOOO!!!</h2>
+                            <p id="boids-text-1" style="display: none" class="lg-text center text-dark">3</p>
+                            <p id="boids-text-2" style="display: none" class="lg-text center text-dark">2</p>
+                            <p id="boids-text-3" style="display: none" class="lg-text center text-dark">1</p>
+                            <p id="boids-text-4" style="display: none" class="lg-text center text-dark">Go</p>
                         </div>
                         <button id="start_simulation" class="position-absolute center">
                             Start the boid simulation
                         </button>
                     </div>
                 </div>
-                <div class="py-5 position-relative">
-                    <div class="container-element bg-sight-2 text-light container p-5 rounded">
-                        <h2 id="skills" class="fs-1 text-left mb-3">Skills</h2>
-                        <hr>
-                        <div class="row gy-3">
-                            <div class="col-12 col-md-6">
-                                <h3 class="fs-4">Web</h3>
-                                <p class="fs-5 mb-0">JavaScript, Vue.js, React, Joomla, Python, SQL / ETL</p>
-                            </div>
-                            <div class="col-12 col-md-6">
-                                <h3 class="fs-4">Game / systems</h3>
-                                <p class="fs-5 mb-0">C, C++, C#, Java, Lua, ECS / Flecs</p>
-                            </div>
-                            <div class="col-12 col-md-6">
-                                <h3 class="fs-4">Practice</h3>
-                                <p class="fs-5 mb-0">Data-oriented design, game prototypes</p>
-                            </div>
-                            <div class="col-12 col-md-6">
-                                <h3 class="fs-4">Languages</h3>
-                                <p class="fs-5 mb-0">English, Dutch</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="py-5 position-relative">
-                    <div class="bg-sight-4 text-light container p-5 rounded">
-                        <h2 id="projects" class="fs-1 text-center mb-3">My projects</h2>
-                        <hr>
-                        <div class="row gy-5 justify-content-between ">
-                            <div class="col-12 col-md-5">
-                                <div class="card bg-sight-3" >
-                                    <div class="card-body p-0 text-light">
-                                        <div class="image-container">
-                                            <img src="img/Singularity bomb.png" class="w-100 small-image" alt="Rain World Singularity Bomb">
-                                            <div class="overlay p-4 d-flex align-items-end">
-                                                <h5 class="fs-3">Rain World: Singularity Bomb</h5>
-                                            </div>
-                                        </div>
-                                        <div class="p-4 pt-3">
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Game</p>
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Official DLC</p>
-                                            <p class="card-text">Credited on Rain World: Downpour (Jan 19, 2023) for the Singularity Bomb and Cloak: delayed blast, spatial pull, and combat VFX.</p>
-                                            <a href="rainworld.html" class="card-link rounded-5 btn bg-read">Read more</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-5">
-                                <div class="card bg-sight-3" >
-                                    <div class="card-body p-0 text-light">
-                                        <div class="image-container">
-                                            <img src="img/CivRTS storage.jpg" class="w-100 small-image" alt="CivRTS storage interface in the web editor">
-                                            <div class="overlay p-4 d-flex align-items-end">
-                                                <h5 class="fs-3">CivRTS</h5>
-                                            </div>
-                                        </div>
-                                        <div class="p-4 pt-3">
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Web</p>
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Live demo</p>
-                                            <p class="card-text">A Minecraft bot that is not allowed to read the world, and the web editor for its map. The page runs the real editor against a simulated game in your browser.</p>
-                                            <a href="civ-rts.html" class="card-link rounded-5 btn bg-read">Read more</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-5">
-                                <div class="card bg-sight-3" >
-                                    <div class="card-body p-0 text-light">
-                                        <div class="image-container">
-                                            <img src="img/MESS belt simulator.jpg" class="w-100 small-image" alt="MESS belt simulator showing a network and its time-space diagram">
-                                            <div class="overlay p-4 d-flex align-items-end">
-                                                <h5 class="fs-3">MESS</h5>
-                                            </div>
-                                        </div>
-                                        <div class="p-4 pt-3">
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Mod</p>
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Lua</p>
-                                            <p class="card-text">A belt-driven storage network for Barotrauma, with a simulator that replays the real mod code so you can watch the traffic rules do their work.</p>
-                                            <a href="mess.html" class="card-link rounded-5 btn bg-read">Read more</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-5">
-                                <div class="card bg-sight-3" >
-                                    <div class="card-body p-0 text-light">
-                                        <div class="image-container">
-                                            <img src="img/Protocol Kardashev menu.png" class="w-100" alt="Protocol Kardashev main menu">
-                                            <div class="overlay p-4 d-flex align-items-end">
-                                                <h5 class="fs-3">Protocol Kardashev</h5>
-                                            </div>
-                                        </div>
-                                        <div class="p-4 pt-3">
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Game</p>
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Dev build</p>
-                                            <p class="card-text">Aggressive expansion and a climb up the <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Kardashev_scale">Kardashev scale</a> by building machines with your own intelligence. An early development build.</p>
-                                            <a href="protocol-kardashev.html" class="card-link rounded-5 btn bg-read">Read more</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-5">
-                                <div class="card bg-sight-3" >
-                                    <div class="card-body p-0 text-light">
-                                        <div class="image-container">
-                                            <img src="img/Space shooter.png" class="w-100 small-image" alt="Space shooter gameplay">
-                                            <div class="overlay p-4 d-flex align-items-end">
-                                                <h5 class="fs-3">Space shooter</h5>
-                                            </div>
-                                        </div>
-                                        <div class="p-4 pt-3">
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Game</p>
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">2017</p>
-                                            <p class="card-text">A top-down shooter with enemy attack patterns and a grid-based ship designer. Five weapon types you place tile by tile: gun, flak, explosive, forcefield, and laser.</p>
-                                            <a href="space-shooter.html" class="card-link rounded-5 btn bg-read">Read more</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-5">
-                                <div class="card bg-sight-3" >
-                                    <div class="card-body p-0 text-light">
-                                        <div class="image-container">
-                                            <img src="img/Bullet hell.png" class="w-100 small-image" alt="Undertale-style battle clone">
-                                            <div class="overlay p-4 d-flex align-items-end">
-                                                <h5 class="fs-3">Undertale-style battle</h5>
-                                            </div>
-                                        </div>
-                                        <div class="p-4 pt-3">
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">Game</p>
-                                            <p class="badge bg-sight-2 rounded-5 p-2 mb-3 me-1">2017</p>
-                                            <p class="card-text">An Undertale-style battle demo with five attack patterns, a simple UI, and an infinite mode where the fights get faster the longer you last.</p>
-                                            <a href="bullet-hell.html" class="card-link rounded-5 btn bg-read">Read more</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
-    <script src="lightbox.js?v=2"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </body>
 </html>

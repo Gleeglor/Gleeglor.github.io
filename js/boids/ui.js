@@ -65,8 +65,8 @@ export class UiController {
         releaseButton.addEventListener("click", () => {
             this.config.released = !this.config.released;
             releaseButton.innerHTML = this.config.released
-                ? "Contain the boids!"
-                : "Release them again!";
+                ? "Contain the boids"
+                : "Release the boids";
         });
 
         const quadTreeButton = document.getElementById("show-quad-tree");

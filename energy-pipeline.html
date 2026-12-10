@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How Nick Voorham built an ETL pipeline for about 5,000 energy meters at Boring Digital: extraction from 2 hours to 15 minutes and records from 52 to 24 bytes.">
+    <title>Energy meter data pipeline - Nick Voorham</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="./css/style.css?vs=13" rel="stylesheet">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <script src="componentloader.js"></script>
+    <style>
+        .prose { max-width: 46rem; margin-left: auto; margin-right: auto; }
+        .flow-box { background: #344648; border-radius: 8px; padding: 14px 16px; height: 100%; }
+        .flow-box b { display: block; }
+        .stat { background: #344648; border-radius: 8px; padding: 18px; height: 100%; text-align: center; }
+        .stat .big { font-size: 1.6rem; font-weight: 600; color: #96c0ff; display: block; }
+        .calc input[type=range] { width: 100%; }
+        .bar { height: 26px; border-radius: 6px; background: #6b7b80; transition: width 0.2s; min-width: 2px; }
+        .bar.after { background: #96c0ff; }
+    </style>
+</head>
+<body class="project-page text-light">
+    <div class="container py-5">
+        <header class="project-hero text-center">
+            <h1 class="project-title">Energy meter data pipeline</h1>
+            <div class="project-meta">
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Boring Digital</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Python</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Azure Durable Functions</span>
+            </div>
+            <p class="fs-5 mx-auto" style="max-width: 42rem;">An ETL pipeline that brings electricity, gas, and water data from about 5,000 meters at different providers into one database structure.</p>
+        </header>
+
+        <section>
+            <div class="row g-3">
+                <div class="col-6 col-lg-3"><div class="stat"><span class="big">about 5,000</span>meters</div></div>
+                <div class="col-6 col-lg-3"><div class="stat"><span class="big">2 h to 15 min</span>extraction per endpoint per day</div></div>
+                <div class="col-6 col-lg-3"><div class="stat"><span class="big">52 to 24 bytes</span>per record</div></div>
+                <div class="col-6 col-lg-3"><div class="stat"><span class="big">10 s to under 1 s</span>to read a million records</div></div>
+            </div>
+        </section>
+
+        <section class="prose">
+            <h2>The problem</h2>
+            <p class="fs-5">Buildings have meters for consumption, return, and generation, plus sub-meters, for electricity, gas, and water. The readings sit at different providers. Each provider has its own API: one speaks JSON, another XML, another SOAP. Each has its own rate limits, and some have bugs you have to work around.</p>
+            <p class="fs-5 mb-0">The goal was one database structure where all of it looks the same, filled every day, so the product on top never has to know which provider a number came from. A single endpoint could cover up to 1,200 meters.</p>
+        </section>
+
+        <section>
+            <figure class="figure mb-0 w-100 text-center">
+                <img src="img/energy-pipeline.svg" class="rounded" style="max-width: 46rem;" alt="Diagram: three providers with JSON, XML, and SOAP feed Azure Durable Functions, which writes one table of 24 bytes per row">
+                <figcaption class="figure-caption mt-2">Three kinds of provider in, one table out.</figcaption>
+            </figure>
+        </section>
+
+        <section class="prose">
+            <h2>Extraction: from 2 hours to 15 minutes</h2>
+            <p class="fs-5 mb-0">The first version took about 2 hours per endpoint per day. I rebuilt the extraction on Azure Durable Functions, which brought it down to about 15 minutes per endpoint per day while staying inside each provider's rate limits.</p>
+        </section>
+
+        <section class="prose">
+            <h2>Storage: from 52 to 24 bytes per record</h2>
+            <p class="fs-5">Meter data is one small record, repeated tens of millions of times. At that size a few bytes per record decide whether a query is fast or slow, because less data per row means more rows per page and fewer pages to read.</p>
+            <p class="fs-5">I redesigned the table from 52 bytes to about 24 bytes per record and added the right indexes. Across about 30 million measurements, reading a million records went from about 10 seconds to under 1 second. I enjoyed this part the most.</p>
+            <div class="flow-box calc">
+                <b>What that means in size</b>
+                <label for="records" class="mt-2">Records: <span id="records-label"></span></label>
+                <input id="records" type="range" min="1" max="100" value="30" step="1">
+                <div class="mt-2">52 bytes per record: <span id="size-before"></span></div>
+                <div class="bar" id="bar-before"></div>
+                <div class="mt-2">24 bytes per record: <span id="size-after"></span></div>
+                <div class="bar after" id="bar-after"></div>
+                <div class="mt-2" style="font-size: 0.9rem; color: rgba(255,255,255,0.7);">Row data only, without indexes or database overhead.</div>
+            </div>
+        </section>
+
+        <section class="prose">
+            <h2>What I can't show</h2>
+            <p class="fs-5 mb-0">The code and the schema belong to Boring Digital, so there is no repository to link. I can walk through the design and the trade-offs in a call. For code of mine you can read, see <a href="nova-particles.html">the Nova Particles rebuild</a> and <a href="civ-rts.html">CivRTS</a>.</p>
+        </section>
+
+        <script>
+            // Data: the two record sizes. System: one function that draws the bars.
+            const sizes = { before: 52, after: 24 };
+            const slider = document.getElementById("records");
+            const format = (bytes) => (bytes / 1e9).toFixed(2) + " GB";
+            function drawSizes() {
+                const records = Number(slider.value) * 1e6;
+                document.getElementById("records-label").textContent = slider.value + " million";
+                for (const [name, bytes] of Object.entries(sizes)) {
+                    document.getElementById("size-" + name).textContent = format(records * bytes);
+                    document.getElementById("bar-" + name).style.width = (100 * (records * bytes) / (100e6 * sizes.before)) + "%";
+                }
+            }
+            slider.addEventListener("input", drawSizes);
+            drawSizes();
+        </script>
+
+        <p class="back-link">
+            <a href="index.html#work" class="btn bg-read rounded-5">Back to work projects</a>
+        </p>
+    </div>
+    <script src="lightbox.js?v=2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="'Courier New', monospace">
+  <rect width="800" height="500" fill="#1b2629"/>
+  <g fill="#344648" stroke="#6b7b80" stroke-width="2">
+    <rect x="60" y="50" width="680" height="64" rx="8"/>
+    <rect x="60" y="150" width="680" height="64" rx="8"/>
+    <rect x="60" y="250" width="680" height="64" rx="8"/>
+  </g>
+  <g font-size="22" fill="#ffffff">
+    <text x="84" y="90">Dear <tspan fill="#ffc98a">{{FULL_NAME}}</tspan>,</text>
+    <text x="84" y="190">Dear <tspan fill="#96c0ff">{{FIRST_NAME}} {{LAST_NAME}}</tspan>,</text>
+    <text x="84" y="290">Dear <tspan fill="#b8e0a0">Sanne de Vries</tspan>,</text>
+  </g>
+  <g stroke="#96c0ff" stroke-width="3"><path d="M400 114V150"/><path d="M400 214V250"/></g>
+  <g fill="#96c0ff"><path d="M400 150l-6-12h12z"/><path d="M400 250l-6-12h12z"/></g>
+</svg>

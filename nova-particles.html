@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nova Particles is a message templating engine Nick Voorham built at Boring Digital. This page explains the design and has a working rebuild of the two-pass parser.">
+    <title>Nova Particles - Nick Voorham</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="./css/style.css?vs=13" rel="stylesheet">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <script src="componentloader.js"></script>
+    <script type="module" src="js/nova/main.js"></script>
+    <style>
+        .prose { max-width: 46rem; margin-left: auto; margin-right: auto; }
+        .nova-panel { background: #344648; border-radius: 8px; padding: 16px; height: 100%; }
+        .nova-panel h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+        .nova-panel .hint { color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; }
+        .nova-panel textarea, .nova-panel select { width: 100%; background: #1b2629; color: #fff; border: 1px solid #6b7b80; border-radius: 6px; padding: 10px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; }
+        .nova-out { background: #1b2629; border: 1px solid #6b7b80; border-radius: 6px; padding: 10px; white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; min-height: 9rem; margin: 0; color: #fff; }
+        .nova-chip { border: 0; border-radius: 999px; padding: 4px 12px; margin: 0 6px 6px 0; font-size: 0.9rem; color: #10181a; }
+        .nova-chip-field { background: #96c0ff; }
+        .nova-chip-composite { background: #ffc98a; }
+        .nova-value { background: rgba(184, 224, 160, 0.25); border-bottom: 2px solid #b8e0a0; }
+        .nova-default { background: rgba(255, 201, 138, 0.25); border-bottom: 2px solid #ffc98a; }
+        .nova-unknown { background: rgba(255, 120, 120, 0.25); border-bottom: 2px solid #ff7878; }
+        .nova-table { width: 100%; font-size: 0.9rem; }
+        .nova-table td { padding: 3px 8px 3px 0; vertical-align: top; }
+        .nova-blocked td { color: #ff9a9a; }
+        .legend span { padding: 0 6px; margin-right: 8px; }
+        #nova-config-error { color: #ff9a9a; min-height: 1.3em; font-size: 0.9rem; }
+        pre.code { background: #10181a; border-radius: 8px; padding: 14px; color: #e4efff; font-size: 0.9rem; overflow-x: auto; }
+    </style>
+</head>
+<body class="project-page text-light">
+    <div class="container py-5">
+        <header class="project-hero text-center">
+            <h1 class="project-title">Nova Particles</h1>
+            <div class="project-meta">
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Boring Digital</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Message templating engine</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Live demo</span>
+            </div>
+            <p class="fs-5 mx-auto" style="max-width: 42rem;">A tool that lets people write personal messages with placeholders like <code>{{FIRST_NAME}}</code>, filled in from the database at the moment the message is sent.</p>
+        </header>
+
+        <section class="prose">
+            <h2>The problem</h2>
+            <p class="fs-5">Staff write messages to residents all day. They wanted to say "Dear Sanne" instead of "Dear resident", but every new piece of data in a message meant a developer had to add it by hand, for that one message.</p>
+            <p class="fs-5">I built Nova Particles to turn that step into configuration. A developer points it at a database table, gives it the key, and lists which fields may be used. From then on the people writing messages can use those fields anywhere, without us.</p>
+            <p class="fs-5 mb-0">The code belongs to Boring Digital, so I can't show it. What you see below is a rebuild I wrote for this page, with the same design and made-up data. The source of the rebuild is in <a href="js/nova/parser.js">parser.js</a>, with its tests in <a href="js/nova/parser.test.js">parser.test.js</a>.</p>
+        </section>
+
+        <section>
+            <h2 class="prose">Try it</h2>
+            <p class="fs-5 prose">Type in the message, click a chip to insert a placeholder, switch to another resident, or change the configuration. The result updates as you type.</p>
+            <div class="row g-3 mt-1">
+                <div class="col-lg-6">
+                    <div class="nova-panel">
+                        <h3>1. The message someone writes</h3>
+                        <p class="hint">Blue chips are database fields. Orange chips are composites.</p>
+                        <div id="nova-palette" class="mb-2"></div>
+                        <textarea id="nova-template" rows="9" spellcheck="false" aria-label="Message template"></textarea>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="nova-panel">
+                        <h3>2. The resident it is sent to</h3>
+                        <p class="hint">One row from the made-up <code>customers</code> table.</p>
+                        <select id="nova-record" class="mb-2" aria-label="Resident"></select>
+                        <table class="nova-table"><tbody id="nova-row"></tbody></table>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="nova-panel">
+                        <h3>Pass 1: composites expanded</h3>
+                        <p class="hint">Composites are replaced by their own text, which can hold more placeholders.</p>
+                        <pre id="nova-pass1" class="nova-out"></pre>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="nova-panel">
+                        <h3>Pass 2: values filled in</h3>
+                        <p class="hint legend"><span class="nova-value">from the database</span><span class="nova-default">default</span><span class="nova-unknown">not allowed</span></p>
+                        <pre id="nova-pass2" class="nova-out"></pre>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="nova-panel">
+                        <h3>The configuration a developer writes</h3>
+                        <p class="hint">This is the whole setup. Try adding <code>"NOTE": { "column": "internal_note", "label": "Note" }</code> to <code>fields</code> and watch the red placeholder resolve.</p>
+                        <textarea id="nova-config" rows="14" spellcheck="false" aria-label="Configuration as JSON"></textarea>
+                        <div id="nova-config-error" role="status"></div>
+                        <button id="nova-reset" type="button" class="btn bg-read rounded-5 mt-1">Reset demo</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="prose">
+            <h2>How it works</h2>
+            <ul class="fs-5 feature-list ps-4">
+                <li><b>A whitelist.</b> Only fields named in the configuration can be used. The demo row has an <code>internal_note</code> column that no message can reach until a developer adds it.</li>
+                <li><b>Labels.</b> Writers pick "First name" from a list. The message stores <code>{{FIRST_NAME}}</code>.</li>
+                <li><b>Defaults.</b> If a value is missing, the message still reads properly. Pick resident 3 to see it.</li>
+                <li><b>Composites.</b> A composite is a named piece of text that can contain other placeholders, like a full name or a standard sign-off. Change it in one place and every message follows.</li>
+            </ul>
+        </section>
+
+        <section class="prose">
+            <h2>Why two passes</h2>
+            <p class="fs-5">A composite like <code>{{FULL_NAME}}</code> turns into <code>{{FIRST_NAME}} {{LAST_NAME}}</code>. If the parser only ran once, those two would be left in the message as raw text. So the first pass expands composites into their text, and the second pass fills in every field, including the ones that only appeared after the first pass. A composite can contain another composite. The first pass repeats up to five times, which also stops a composite that refers to itself.</p>
+            <pre class="code">export function parse(template, config, row) {
+    const expanded = expandComposites(template, config); // pass 1
+    const parts = fillValues(expanded, config, row);     // pass 2
+    return { expanded, parts, text: partsToText(parts) };
+}</pre>
+            <p class="fs-5 mb-0">In the real system the configuration lives in the database. When a message is sent, the parser reads the values for that resident at that moment, so a message always goes out with the data as it is right then.</p>
+        </section>
+
+        <p class="back-link">
+            <a href="index.html#work" class="btn bg-read rounded-5">Back to work projects</a>
+        </p>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>

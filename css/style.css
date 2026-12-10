@@ -443,3 +443,12 @@ body {
     object-fit: contain;
     cursor: zoom-out;
 }
+
+.project-page code {
+    color: #ffc98a;
+}
+
+/* Keep anchored headings clear of the sticky navbar */
+h2[id] {
+    scroll-margin-top: 5rem;
+}

@@ -1,14 +1,6 @@
-async function getData(component) {
-    let response = await fetch(component);
-    let textData = await response.text();
-    return textData;
-}
-async function setComponent(component) {
-    let element = $(component);
-    $("body").prepend(element);
-}
-async function load(filename) {
-    let component = "components/" + filename + ".html";
-    let componentData = await getData(component);
-    setComponent(componentData);
-}
+// Loads the shared project navbar at the top of the page.
+document.addEventListener("DOMContentLoaded", async () => {
+    const response = await fetch("components/navbar-project.html");
+    if (!response.ok) return;
+    document.body.insertAdjacentHTML("afterbegin", await response.text());
+});

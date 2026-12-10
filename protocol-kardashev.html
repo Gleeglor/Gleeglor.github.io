@@ -3,28 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Protocol Kardashev is a game about expanding aggressively and climbing the Kardashev scale by building machines with your own intelligence. An early development build by Nick Voorham.">
+    <meta name="description" content="Protocol Kardashev is a game about expanding aggressively and climbing the Kardashev scale by building machines with your own intelligence. A prototype by Nick Voorham.">
     <title>Protocol Kardashev - Nick Voorham</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link href="./css/style.css?vs=10" rel="stylesheet">
-    <script src="jquery.js"></script>
+    <link href="./css/style.css?vs=13" rel="stylesheet">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <script src="componentloader.js"></script>
-    <script>$(function () {load("navbar-project");})</script>
 </head>
 <body class="project-page text-light">
     <div class="container py-5">
         <header class="project-hero text-center">
             <h1 class="project-title">Protocol Kardashev</h1>
             <div class="project-meta">
-                <span class="badge bg-sight-2 rounded-5 px-3 py-2">2024-2026</span>
-                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Dev build</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Feb 2026 - Jul 2026</span>
+                <span class="badge bg-sight-2 rounded-5 px-3 py-2">Prototype</span>
             </div>
             <p class="fs-5 mx-auto" style="max-width: 42rem;">
                 A game about aggressive expansion and climbing the
                 <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Kardashev_scale">Kardashev scale</a>
                 by building machines with your own intelligence.
-                This page is an early development build: playable, unfinished, and still changing.
+                A playable prototype I worked on from February to July 2026. Playtests showed the idea was too complex to explain, so I stopped and took what I learned into <a href="hexfall.html">Hexfall</a>.
             </p>
         </header>
 
@@ -43,56 +42,6 @@
         </section>
 
         <section>
-            <h2>Climb the Kardashev ladder</h2>
-            <p class="fs-5">The long goal is civilization scale. Scrap and dirt feed factories. Factories feed ships. Ships lead toward ring slices, orbital rings, interplanetary stations, and star rings that can close into ring worlds. Planets are not just background. Later on they are things you might move.</p>
-            <p class="fs-5 mb-0">That ladder is enormous. Early play stays near the crash site on purpose. You dig, claim land, research, and build, but each loop is meant to point at bigger machines and farther reach.</p>
-        </section>
-
-        <section>
-            <h2>The crash hub</h2>
-            <p class="fs-5">You start small. A crashed lander, a bit of sight, and a Base panel for the systems that survived. Expand from there.</p>
-            <div class="row g-4 my-2">
-                <div class="col-lg-10 mx-auto">
-                    <figure class="figure mb-0 w-100">
-                        <img src="img/Protocol Kardashev colony.png" class="w-100 rounded" alt="Base overview open over the colony map at night">
-                        <figcaption class="figure-caption mt-2">Base open on the colony map. The lander, the scanning hub, and the next goals.</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <h2>Research unlocks the next tools</h2>
-            <div class="row align-items-center g-4">
-                <div class="col-lg-6">
-                    <figure class="figure mb-0 w-100">
-                        <img src="img/Protocol Kardashev research.png" class="w-100 rounded" alt="Theoretical research panel with Mycelium understanding unlocked">
-                        <figcaption class="figure-caption mt-2">Theoretical research. Unlock mycelium, then claim land and grow outward.</figcaption>
-                    </figure>
-                </div>
-                <div class="col-lg-6">
-                    <p class="fs-5">Early tools stay locked until you understand them. Mycelium research opens the growth network. Without the right drones and research, construction stays blocked.</p>
-                    <p class="fs-5 mb-0">Past that, a physics path sketches ore mining, smelting, and fabrication. Some of that already changes what you can build. Some of it is still coming. Understanding is what opens the next layer.</p>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <h2>Watch the pipelines</h2>
-            <div class="row align-items-center g-4">
-                <div class="col-lg-7">
-                    <figure class="figure mb-0 w-100">
-                        <img src="img/Protocol Kardashev processes.png" class="w-100 rounded" alt="Processes panel showing a scrap-to-stock pipeline">
-                        <figcaption class="figure-caption mt-2">Processes: scrap in, stock out, with each stage on the graph.</figcaption>
-                    </figure>
-                </div>
-                <div class="col-lg-5">
-                    <p class="fs-5 mb-0">If a building is working, you should see it. Buffers, bots, power, and yields sit on the panel you already opened, so you are not guessing what the colony is doing behind a static card.</p>
-                </div>
-            </div>
-        </section>
-
-        <section>
             <h2>Build the machines yourself</h2>
             <p class="fs-5">Construction is a grid editor for landers and vessels. Blocks connect, rotate, and hold systems. Hull plates are denser than frames. Thrusters add real push. Ghost placement turns green when a piece can attach and red when it cannot.</p>
             <div class="row align-items-center g-4 my-2">
@@ -106,13 +55,12 @@
                     <p class="fs-5 mb-0">You can save full hull designs or smaller blueprints to reuse later. When a new run starts, the built-in lander is at the top of the picker, with your custom landers underneath if you have any. The idea is to design the next machine yourself, not only pick a preset.</p>
                 </div>
             </div>
-            <p class="fs-5 mb-0">Looking farther out, the same building ideas stretch toward ring slices, orbital rings, interplanetary stations, and star rings. Each step up is huge. The early crash site stays small enough to manage while the long goal stays big.</p>
-        </section>
+                    </section>
 
         <section>
-            <h2>How it gets made</h2>
-            <p class="fs-5">Most of the game is drafted with AI help. That is not the whole story. Everything still goes through me, Nick, before it counts. Creative direction especially. If the tone, the fantasy, or the next goal feels wrong, I send it back.</p>
-            <p class="fs-5 mb-0">So the build moves quickly, but it stays mine. An early development build aimed at aggressive expansion, smarter machines, and a long climb up the Kardashev ladder.</p>
+            <h2>Why I stopped</h2>
+            <p class="fs-5">I put the prototype in front of players. Most of them did not understand it and did not enjoy it, and the idea turned out to be too complex to explain. The technical side was also getting more complex with every system I added.</p>
+            <p class="fs-5 mb-0">I stopped in July 2026 and started <a href="hexfall.html">Hexfall</a>, a game people understand quickly and enjoy playing. Most of the code here was written with AI help, with the design and direction from me. That way of working grew into the agent setup behind Hexfall.</p>
         </section>
 
         <p class="back-link">
@@ -120,6 +68,6 @@
         </p>
     </div>
     <script src="lightbox.js?v=2"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </body>
 </html>

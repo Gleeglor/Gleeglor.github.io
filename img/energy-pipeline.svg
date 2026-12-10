@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Arial, sans-serif">
+  <rect width="800" height="500" fill="#1b2629"/>
+  <g fill="#344648" stroke="#6b7b80" stroke-width="2">
+    <rect x="40" y="70" width="170" height="60" rx="8"/>
+    <rect x="40" y="160" width="170" height="60" rx="8"/>
+    <rect x="40" y="250" width="170" height="60" rx="8"/>
+    <rect x="315" y="130" width="170" height="120" rx="8"/>
+    <rect x="590" y="130" width="170" height="120" rx="8"/>
+  </g>
+  <g fill="#ffffff" font-size="20" text-anchor="middle">
+    <text x="125" y="107">Provider JSON</text>
+    <text x="125" y="197">Provider XML</text>
+    <text x="125" y="287">Provider SOAP</text>
+    <text x="400" y="182">Durable</text>
+    <text x="400" y="210">Functions</text>
+    <text x="675" y="182">One table</text>
+    <text x="675" y="210">24 bytes / row</text>
+  </g>
+  <g stroke="#96c0ff" stroke-width="3" fill="none">
+    <path d="M210 100 C260 100 265 170 315 170"/>
+    <path d="M210 190 H315"/>
+    <path d="M210 280 C260 280 265 210 315 210"/>
+    <path d="M485 190 H590"/>
+  </g>
+  <g fill="#96c0ff"><path d="M315 170l-12-6v12z"/><path d="M315 190l-12-6v12z"/><path d="M315 210l-12-6v12z"/><path d="M590 190l-12-6v12z"/></g>
+</svg>
