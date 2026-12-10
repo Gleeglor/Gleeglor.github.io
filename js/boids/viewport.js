@@ -87,13 +87,7 @@ export class Viewport {
         this.#updateScales();
         this.#updateScrollWorld();
 
-        // Full document height in world pixels (for toroidal Y wrap).
-        const scrollHeight = Math.max(
-            document.documentElement.scrollHeight,
-            document.body.scrollHeight,
-            rect.height
-        );
-        this.documentHeight = scrollHeight * this.scaleY;
+        this.#updateDocumentHeight();
 
         if (hadWorld && this.worldScaleListener) {
             const sx = this.scaleX / prevScaleX;
@@ -104,6 +98,27 @@ export class Viewport {
         }
 
         this.refreshCachedBox();
+    }
+
+    /**
+     * The page changed height without a window resize (lazy images, the
+     * settings panel opening, fonts arriving). Refresh the wrap height and
+     * the box position, which both depend on the layout.
+     */
+    handleContentResize() {
+        this._canvasRect = null;
+        this.#updateDocumentHeight();
+        this.refreshCachedBox();
+    }
+
+    /** Full document height in world pixels (for toroidal Y wrap). */
+    #updateDocumentHeight() {
+        const scrollHeight = Math.max(
+            document.documentElement.scrollHeight,
+            document.body.scrollHeight,
+            this.#canvasClientRect().height
+        );
+        this.documentHeight = scrollHeight * this.scaleY;
     }
 
     #canvasClientRect() {
@@ -194,6 +209,11 @@ export class Viewport {
         if (window.visualViewport) {
             window.visualViewport.addEventListener("resize", () => this.handleResize());
             window.visualViewport.addEventListener("scroll", () => this.handleScroll());
+        }
+
+        // The body grows and shrinks without any window event.
+        if (window.ResizeObserver) {
+            new ResizeObserver(() => this.handleContentResize()).observe(document.body);
         }
     }
 }
